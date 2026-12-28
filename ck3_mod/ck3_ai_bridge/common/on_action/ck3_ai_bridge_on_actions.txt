@@ -1,0 +1,91 @@
+# Hooks non destructifs ajoutés aux on_actions vanilla de CK3
+
+on_game_start_after_lobby = {
+	on_actions = {
+		ck3_ai_bridge_start_pulse
+	}
+}
+
+ck3_ai_bridge_start_pulse = {
+	effect = {
+		every_player = {
+			ck3_ai_dump_state_effect = yes
+		}
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		ck3_ai_bridge_yearly_pulse
+	}
+}
+
+ck3_ai_bridge_yearly_pulse = {
+	effect = {
+		if = {
+			limit = { is_ai = no }
+			ck3_ai_dump_state_effect = yes
+		}
+	}
+}
+
+on_war_started = {
+	on_actions = {
+		ck3_ai_bridge_war_started
+	}
+}
+
+ck3_ai_bridge_war_started = {
+	effect = {
+		scope:war.primary_attacker = {
+			if = {
+				limit = { is_ai = no }
+				debug_log = "[CK3_AI] EVENT: Guerre commencée (attaquant) - [THIS.Char.GetPrimaryTitle.GetNameNoTooltip]"
+				ck3_ai_dump_state_effect = yes
+			}
+		}
+		scope:war.primary_defender = {
+			if = {
+				limit = { is_ai = no }
+				debug_log = "[CK3_AI] EVENT: Guerre commencée (défenseur) - [THIS.Char.GetPrimaryTitle.GetNameNoTooltip]"
+				ck3_ai_dump_state_effect = yes
+			}
+		}
+	}
+}
+
+on_war_won_attacker = {
+	on_actions = {
+		ck3_ai_bridge_war_won_att
+	}
+}
+
+ck3_ai_bridge_war_won_att = {
+	effect = {
+		scope:attacker = {
+			if = {
+				limit = { is_ai = no }
+				debug_log = "[CK3_AI] EVENT: Guerre gagnée (attaquant)"
+				ck3_ai_dump_state_effect = yes
+			}
+		}
+	}
+}
+
+on_war_won_defender = {
+	on_actions = {
+		ck3_ai_bridge_war_won_def
+	}
+}
+
+ck3_ai_bridge_war_won_def = {
+	effect = {
+		scope:defender = {
+			if = {
+				limit = { is_ai = no }
+				debug_log = "[CK3_AI] EVENT: Guerre gagnée (défenseur)"
+				ck3_ai_dump_state_effect = yes
+			}
+		}
+	}
+}

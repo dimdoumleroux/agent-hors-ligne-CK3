@@ -1,0 +1,5 @@
+﻿l_french:
+ ck3_ai_export_decision:0 "Exporter l'état vers l'Agent IA"
+ ck3_ai_export_decision_desc:0 "Envoie immédiatement les statistiques de votre souverain et de votre royaume vers logs/debug.log pour votre conseiller Ollama hors-ligne."
+ ck3_ai_export_decision_tooltip:0 "Met à jour la télémétrie lue par ck3-ai-agent."
+ ck3_ai_export_decision_confirm:0 "Exporter maintenant"

@@ -1,0 +1,20 @@
+ck3_ai_export_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	decision_group_type = minor
+
+	is_shown = {
+		is_ai = no
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		ck3_ai_dump_state_effect = yes
+	}
+
+	ai_check_interval = 0
+}
