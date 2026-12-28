@@ -1,0 +1,64 @@
+name: Build Windows release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, work]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release executable
+        run: cargo build --locked --release
+
+      - name: Package executable and companion mod
+        shell: pwsh
+        run: |
+          $package = "ck3-ai-agent-windows-x64"
+          New-Item -ItemType Directory -Path $package | Out-Null
+          Copy-Item target/release/ck3-ai-agent.exe $package/
+          Copy-Item -Recurse ck3_mod $package/
+          Copy-Item README.md, README-WEB.md $package/
+          @'
+          @echo off
+          cd /d "%~dp0"
+          if not exist "ck3-ai-agent.exe" (
+            echo Executable missing. Download the complete release ZIP and extract it first.
+            pause
+            exit /b 1
+          )
+          ck3-ai-agent.exe --web
+          pause
+          '@ | Set-Content -Encoding ascii "$package/start-web.bat"
+          Compress-Archive -Path "$package/*" -DestinationPath "$package.zip"
+          Get-FileHash "$package.zip" -Algorithm SHA256 | Format-List | Out-File "$package.zip.sha256.txt"
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ck3-ai-agent-windows-x64
+          path: |
+            ck3-ai-agent-windows-x64.zip
+            ck3-ai-agent-windows-x64.zip.sha256.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub release for version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ck3-ai-agent-windows-x64.zip
+            ck3-ai-agent-windows-x64.zip.sha256.txt
+          generate_release_notes: true
