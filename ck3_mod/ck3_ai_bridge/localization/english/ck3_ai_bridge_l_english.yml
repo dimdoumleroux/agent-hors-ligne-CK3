@@ -1,0 +1,5 @@
+﻿l_english:
+ ck3_ai_export_decision:0 "Export State to AI Agent"
+ ck3_ai_export_decision_desc:0 "Immediately writes your ruler and realm stats to logs/debug.log for your offline Ollama advisor."
+ ck3_ai_export_decision_tooltip:0 "Refreshes telemetry read by ck3-ai-agent."
+ ck3_ai_export_decision_confirm:0 "Export now"

@@ -1,0 +1,42 @@
+# Effets scriptés de télémétrie pour ck3-ai-agent (solo)
+# Écrit des lignes structurées [CK3_AI] dans logs/debug.log
+
+ck3_ai_dump_state_effect = {
+	if = {
+		limit = { is_ai = no }
+		debug_log = "[CK3_AI] SNAPSHOT_START"
+		debug_log = "[CK3_AI] date=[GetCurrentDate.GetStringShort]"
+		debug_log = "[CK3_AI] ruler=[THIS.Char.GetTitledFirstNameNoTooltip]"
+		debug_log = "[CK3_AI] title=[THIS.Char.GetPrimaryTitle.GetNameNoTierNoTooltip]"
+		debug_log = "[CK3_AI] house=[THIS.Char.GetHouse.GetNameNoTooltip]"
+		debug_log = "[CK3_AI] age=[THIS.Char.GetAge]"
+		debug_log = "[CK3_AI] gold=[THIS.Char.GetGold|1]"
+		debug_log = "[CK3_AI] gold_income=[THIS.Char.GetIncome|1]"
+		debug_log = "[CK3_AI] prestige=[THIS.Char.GetPrestige|0]"
+		debug_log = "[CK3_AI] piety=[THIS.Char.GetPiety|0]"
+		debug_log = "[CK3_AI] dread=[THIS.Char.GetDread|0]"
+		debug_log = "[CK3_AI] stress=[THIS.Char.GetStress|0]"
+		debug_log = "[CK3_AI] health=[THIS.Char.GetHealth|2]"
+		debug_log = "[CK3_AI] diplomacy=[THIS.Char.GetSkill('diplomacy')]"
+		debug_log = "[CK3_AI] martial=[THIS.Char.GetSkill('martial')]"
+		debug_log = "[CK3_AI] stewardship=[THIS.Char.GetSkill('stewardship')]"
+		debug_log = "[CK3_AI] intrigue=[THIS.Char.GetSkill('intrigue')]"
+		debug_log = "[CK3_AI] learning=[THIS.Char.GetSkill('learning')]"
+		debug_log = "[CK3_AI] prowess=[THIS.Char.GetProwess]"
+		debug_log = "[CK3_AI] domain_size=[THIS.Char.GetDomainSize]"
+		debug_log = "[CK3_AI] domain_limit=[THIS.Char.GetDomainLimit]"
+		debug_log = "[CK3_AI] realm_size=[THIS.Char.RealmSize]"
+		debug_log = "[CK3_AI] military_strength=[THIS.Char.GetMilitaryStrength]"
+		debug_log = "[CK3_AI] max_military_strength=[THIS.Char.GetMaxMilitaryStrength]"
+		debug_log = "[CK3_AI] culture=[THIS.Char.GetCulture.GetNameNoTooltip]"
+		debug_log = "[CK3_AI] faith=[THIS.Char.GetFaith.GetNameNoTooltip]"
+		if = {
+			limit = { is_at_war = yes }
+			debug_log = "[CK3_AI] at_war=oui"
+		}
+		else = {
+			debug_log = "[CK3_AI] at_war=non"
+		}
+		debug_log = "[CK3_AI] SNAPSHOT_END"
+	}
+}
